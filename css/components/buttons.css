@@ -1,0 +1,9 @@
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-3); }
+.button {
+  display: inline-block; padding: 0.5rem 1.25rem;
+  border: 1px solid var(--text-muted); border-radius: var(--radius-pill);
+  background: transparent; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.button--primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.button:hover { text-decoration: underline; }
+.split .button, .prose + p .button { margin-top: var(--space-3); }

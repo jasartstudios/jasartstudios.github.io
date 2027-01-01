@@ -1,0 +1,137 @@
+/* Glass, skeuomorphic depth and playful motion. Imported last so it layers over the components. */
+:root {
+  --header-height: 5rem;
+  --glass: rgb(255 255 255 / 0.55);
+  --glass-edge: rgb(255 255 255 / 0.85);
+  --glass-blur: blur(14px) saturate(1.5);
+  --depth: 0 1px 2px rgb(16 45 34 / 0.2), 0 10px 28px rgb(16 45 34 / 0.14);
+  --bevel: inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -2px 3px rgb(0 0 0 / 0.12);
+}
+:root[data-theme='dark'] {
+  --glass: rgb(255 255 255 / 0.08);
+  --glass-edge: rgb(255 255 255 / 0.22);
+  --depth: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.3);
+  --bevel: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -2px 3px rgb(0 0 0 / 0.3);
+}
+
+html { scroll-padding-top: var(--header-height); }
+
+/* Drifting colour behind the page gives the glass something to refract. */
+body::before {
+  content: ''; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(28vmax 28vmax at 22% 28%, rgb(24 144 102 / 0.28), transparent 70%),
+    radial-gradient(24vmax 24vmax at 80% 36%, rgb(208 147 80 / 0.24), transparent 70%),
+    radial-gradient(30vmax 30vmax at 58% 80%, rgb(0 180 215 / 0.18), transparent 70%);
+  animation: drift 24s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to { transform: translate3d(6vmax, -5vmax, 0) rotate(8deg); }
+}
+.section--band { background: color-mix(in srgb, var(--bg-band) 72%, transparent); }
+
+/* Navigation stays at the top while the page scrolls. */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--header-bg) 68%, transparent);
+  backdrop-filter: var(--glass-blur);
+  border-bottom-color: var(--glass-edge);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
+}
+.skip-link { z-index: 30; }
+.scroll-progress { position: absolute; left: 0; bottom: -2px; width: 100%; height: 3px; background: linear-gradient(90deg, var(--brand-mark), var(--gold-bar)); transform: scaleX(0); transform-origin: left; }
+@media (min-width: 62rem) {
+  .tear { top: calc(var(--header-height) + var(--space-2)); }
+}
+
+/* Glass panels */
+.card, .metric, .contact-card, .form, .gate__form, .testimonial, .experience, .hero__photo--empty {
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--depth), var(--bevel);
+}
+.experience { border-radius: var(--radius); }
+.card { transition: box-shadow 0.25s ease; }
+.card:hover, .card:focus-within { box-shadow: 0 18px 40px rgb(0 0 0 / 0.28), var(--bevel); }
+/* A band of light crosses the card on hover. */
+.card::before {
+  content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.22) 50%, transparent 65%);
+  translate: -100% 0;
+}
+.card:hover::before { translate: 100% 0; transition: translate 0.8s ease; }
+.card__media img:not(.card__logo) { object-position: 70% 25%; transition: scale 0.5s ease; }
+.card:hover .card__media img:not(.card__logo) { scale: 1.06; }
+/* Shade only the corner behind the client name, so the screenshot stays clear. */
+.card__media:has(img:not(.card__logo))::after { background: linear-gradient(135deg, rgb(15 43 34 / 0.85), transparent 60%); }
+
+/* Skeuomorphic keys and knobs */
+.button, .theme-toggle, .nav-toggle, .carousel__next {
+  box-shadow: var(--bevel), 0 3px 0 rgb(0 0 0 / 0.25), 0 6px 12px rgb(0 0 0 / 0.16);
+  transition: translate 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.button, .theme-toggle, .nav-toggle { position: relative; background-image: linear-gradient(180deg, rgb(255 255 255 / 0.28), transparent 55%, rgb(0 0 0 / 0.08)); }
+.button:hover, .theme-toggle:hover, .nav-toggle:hover, .carousel__next:hover { translate: 0 -1px; filter: brightness(1.08); text-decoration: none; }
+.button:active, .theme-toggle:active, .nav-toggle:active, .carousel__next:active { translate: 0 3px; box-shadow: var(--bevel), 0 0 0 rgb(0 0 0 / 0.25), 0 1px 3px rgb(0 0 0 / 0.2); }
+.button--primary { background-color: var(--primary); }
+
+.card__arrow {
+  z-index: 1;
+  background: linear-gradient(180deg, #f6d29a, var(--gold-bar) 55%, #a86f32);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 3px 0 #6f4818, 0 6px 10px rgb(0 0 0 / 0.35);
+  transition: translate 0.2s ease;
+}
+.card:hover .card__arrow { translate: 6px 0; }
+
+.field { box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.22); }
+.brand__mark { background-image: linear-gradient(160deg, rgb(255 255 255 / 0.35), transparent 60%); box-shadow: var(--bevel), 0 3px 6px rgb(0 0 0 / 0.3); }
+.brand__mark { transition: box-shadow 0.25s ease; }
+.brand:hover .brand__mark, .brand:focus-visible .brand__mark {
+  box-shadow: var(--bevel), 0 0 12px 4px rgb(255 214 60 / 0.85), 0 0 28px 10px rgb(255 214 60 / 0.45);
+}
+.tool__logo {
+  background-image: linear-gradient(160deg, #fff, rgb(255 255 255 / 0) 45%, rgb(0 0 0 / 0.07));
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 4px rgb(0 0 0 / 0.14), 0 4px 8px rgb(0 0 0 / 0.22);
+  transition: translate 0.2s ease, rotate 0.2s ease;
+}
+.tool:hover .tool__logo { translate: 0 -6px; rotate: -6deg; }
+.tool:nth-child(even):hover .tool__logo { rotate: 6deg; }
+/* Room for the lift inside the clipped, collapsed row. */
+.toolset .tools { padding-top: 0.5rem; }
+
+.heading__title::after { border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--gold-bar), #ffe2b0, var(--gold-bar)); background-size: 200% 100%; animation: shimmer 3s linear infinite; }
+.heading__title--plain::after { content: none; }
+.feature__icon { transition: scale 0.25s ease, rotate 0.25s ease; }
+.feature:hover .feature__icon { scale: 1.12; rotate: -8deg; }
+
+/* Password gate */
+.gate__lock { width: 3rem; height: 3rem; color: var(--accent-gold); }
+.gate__form:focus-within .gate__lock { animation: wiggle 0.6s ease; }
+
+.sparkle { position: absolute; top: 50%; left: 50%; width: 0.6rem; height: 0.6rem; margin: -0.3rem; pointer-events: none; background: #ffd66b; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+/* Elements waiting to scroll into view; motion.js adds and removes this. */
+.reveal { opacity: 0; }
+
+/* Cross-fade between pages in browsers that support it. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root) { animation: 0.25s ease both page-out; }
+::view-transition-new(root) { animation: 0.4s ease both page-in; }
+@keyframes page-out { to { opacity: 0; translate: 0 -1rem; } }
+@keyframes page-in { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes wiggle {
+  25% { rotate: -12deg; }
+  50% { rotate: 9deg; }
+  75% { rotate: -4deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .card, .metric, .contact-card, .form, .gate__form, .testimonial, .experience { background: var(--surface); backdrop-filter: none; }
+}

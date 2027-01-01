@@ -1,0 +1,37 @@
+/* Light is the fallback; theme-init.js sets data-theme from the saved choice or the OS. */
+:root {
+  color-scheme: light;
+  --bg: #f7f6f1;
+  --bg-band: #e4efe9;
+  --surface: #ffffff;
+  --header-bg: #eef4f0;
+  --text: #14261f;
+  --text-muted: #43594f;
+  --accent: #1d6a2a;
+  --accent-gold: #7a5018;
+  --primary: #245d46;
+  --on-primary: #ffffff;
+  --line: #b9ccc2;
+  --focus: #0b5fff;
+  --logo-bg: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1f3a32;
+  --bg-band: #245d46;
+  --surface: #245d46;
+  --header-bg: #1e3d31;
+  --text: #ffffff;
+  --text-muted: #d9d9d9;
+  /* Lighter than the Figma green and gold so small text passes WCAG AA on #245d46. */
+  --accent: #96e682;
+  --accent-gold: #f2c791;
+  --primary: #245d46;
+  --on-primary: #ffffff;
+  --line: #5c8c78;
+  --focus: #ffd66b;
+  --logo-bg: #fff5f3;
+}
+
+:root[data-theme='dark'] .button--primary { border-color: #6ae9bc; }

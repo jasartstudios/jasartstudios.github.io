@@ -1,0 +1,26 @@
+:root {
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Spectral', Georgia, serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 2.5vw, 2rem);
+  --text-display: clamp(2.25rem, 5vw, 4rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+
+  --radius: 1rem;
+  --radius-pill: 999px;
+  --page-width: 92rem;
+  --page-gutter: clamp(1.25rem, 4vw, 4rem);
+
+  --gold-bar: #d09350;
+  --brand-mark: #189066;
+}

@@ -1,0 +1,4 @@
+.form, .gate__form { display: grid; gap: var(--space-1); justify-items: start; margin-top: var(--space-4); padding: var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.field { width: 100%; padding: 0.6rem 0.75rem; background: var(--bg); border: 1px solid var(--line); border-radius: 0.5rem; }
+.gate__status { color: var(--accent-gold); min-height: 1.6em; }
+.gate { margin-block: var(--space-4); }

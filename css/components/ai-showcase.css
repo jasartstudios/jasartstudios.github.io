@@ -1,0 +1,59 @@
+/* A deliberately darker stage in both themes. */
+.ai {
+  --accent: #96e682;
+  --line: #3f6f66;
+  color: #fff;
+  background:
+    radial-gradient(40rem 30rem at 12% 8%, rgb(0 225 255 / 0.18), transparent 70%),
+    radial-gradient(36rem 30rem at 92% 70%, rgb(255 46 136 / 0.16), transparent 70%),
+    #0a1c18;
+  /* clip, not hidden: hidden would stop the picture from sticking. */
+  overflow: clip;
+}
+
+.glitch {
+  position: relative; width: max-content; max-width: 100%;
+  font-size: clamp(3rem, 10vw, 7rem); line-height: 1.1; margin-bottom: var(--space-4);
+  transform: perspective(40rem) rotateY(-6deg); transform-origin: center;
+  text-shadow: 1px 1px 0 #1f7a5c, 2px 2px 0 #1b6a50, 3px 3px 0 #175a45, 4px 4px 0 #134a39, 5px 5px 0 #0f3b2e, 0 0 1.5rem rgb(0 225 255 / 0.55);
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text) / ''; position: absolute; inset: 0;
+  text-shadow: none; mix-blend-mode: screen; pointer-events: none;
+}
+.glitch::before { color: #00e1ff; translate: -5px -3px; animation: glitch-a 4s steps(1) infinite; }
+.glitch::after { color: #ff2e63; translate: 5px 3px; animation: glitch-b 4s steps(1) infinite; }
+@keyframes glitch-a {
+  0%, 88%, 100% { translate: -4px -2px; clip-path: inset(0); }
+  90% { translate: -14px -2px; clip-path: inset(10% 0 55% 0); }
+  94% { translate: 8px -2px; clip-path: inset(60% 0 8% 0); }
+}
+@keyframes glitch-b {
+  0%, 88%, 100% { translate: 4px 2px; clip-path: inset(0); }
+  90% { translate: 14px 2px; clip-path: inset(58% 0 12% 0); }
+  94% { translate: -8px 2px; clip-path: inset(15% 0 60% 0); }
+}
+
+.features { list-style: none; padding: 0; }
+.feature { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-4); align-items: center; padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+.feature__title { font-size: var(--text-lg); margin-bottom: var(--space-1); }
+.feature__icon { width: 4.5rem; height: 4.5rem; }
+.disclaimer { margin-top: var(--space-4); color: var(--accent); }
+
+.tear { width: 100%; max-width: 26rem; aspect-ratio: 4 / 5; justify-self: center; display: grid; grid-template-rows: repeat(6, minmax(0, 1fr)); }
+.tear__strip { position: relative; overflow: hidden; }
+/* Each strip shows its own sixth of the picture. */
+.tear__strip img { position: absolute; left: 0; width: 100%; max-width: none; height: 600%; object-fit: cover; top: calc(var(--strip) * -100%); }
+.tear__strip:nth-child(1) { --strip: 0; }
+.tear__strip:nth-child(2) { --strip: 1; }
+.tear__strip:nth-child(3) { --strip: 2; }
+.tear__strip:nth-child(4) { --strip: 3; }
+.tear__strip:nth-child(5) { --strip: 4; }
+.tear__strip:nth-child(6) { --strip: 5; }
+
+@media (min-width: 62rem) {
+  .tear { position: sticky; top: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before, .glitch::after { animation: none; }
+}

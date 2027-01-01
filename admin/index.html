@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Portfolio admin</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Portfolio admin</h1>
+  <button type="button" id="sign-out" hidden>Sign out</button>
+</header>
+<p class="status" id="status" role="status"></p>
+
+<main>
+  <form id="sign-in" class="panel">
+    <h2>Sign in</h2>
+    <p>Use a GitHub fine-grained token limited to your private source repository, with Contents and Actions set to read and write. It is kept only until this tab closes.</p>
+    <label for="repo">Private repository (owner/name)</label>
+    <input id="repo" required pattern="[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-]+" autocomplete="username">
+    <label for="token">Access token</label>
+    <input id="token" type="password" required autocomplete="current-password">
+    <button type="submit">Sign in</button>
+  </form>
+
+  <div id="app" hidden>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-view="case-studies">Case studies</button>
+      <button type="button" data-view="blog">Blog</button>
+      <button type="button" data-view="testimonials">Testimonials</button>
+      <button type="button" data-view="site">Site text, logos &amp; resources</button>
+      <button type="button" data-view="media">Images &amp; files</button>
+      <button type="button" data-view="settings">Settings</button>
+    </nav>
+    <div id="crumb"></div>
+    <section id="view" class="panel"></section>
+  </div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

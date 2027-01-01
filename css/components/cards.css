@@ -1,0 +1,31 @@
+.card-list { display: grid; gap: var(--space-3); }
+.card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  min-height: 11rem; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.card__text { padding: var(--space-3); font-size: var(--text-sm); }
+.card__title { font-size: var(--text-md); }
+.card__title a { text-decoration: none; }
+/* The whole card is clickable through the title link. */
+.card__title a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.card:hover .card__title a, .card:focus-within .card__title a { text-decoration: underline; }
+.card__meta { color: var(--text-muted); font-size: var(--text-sm); margin-block: 0.25rem var(--space-1); }
+.tags { color: var(--accent-gold); font-size: var(--text-sm); font-weight: 700; margin-block: 0.25rem var(--space-1); }
+.card__media { position: relative; overflow: hidden; background: linear-gradient(135deg, #245d46, #0f2b22); color: #fff; }
+.card__media img:not(.card__logo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Keeps the upper-left to lower-right shading over a screenshot. */
+.card__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgb(36 93 70 / 0.8), rgb(15 43 34 / 0.45)); }
+/* White wordmark, like the logo row, so it reads on the dark corner. */
+.card__logo { position: absolute; z-index: 1; top: var(--space-2); left: var(--space-2); width: 6.5rem; height: 2.25rem; object-fit: contain; object-position: left top; filter: brightness(0) invert(1) drop-shadow(0 1px 4px rgb(0 0 0 / 0.6)); }
+.card__client { position: absolute; z-index: 1; top: var(--space-2); left: var(--space-2); font-family: var(--font-display); font-size: var(--text-lg); text-shadow: 0 1px 4px rgb(0 0 0 / 0.6); }
+/* Clicks pass through to the card link underneath. */
+.card__arrow { position: absolute; right: var(--space-2); bottom: var(--space-2); display: grid; place-items: center; width: 3.5rem; height: 2rem; border-radius: var(--radius-pill); background: var(--gold-bar); color: #14261f; pointer-events: none; }
+.card__arrow .icon { width: 1.5rem; height: 1.5rem; }
+.card:hover .card__arrow, .card:focus-within .card__arrow { filter: brightness(1.15); }
+.badge { border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: var(--radius-pill); padding: 0 0.5rem; }
+
+@media (max-width: 36rem) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .card__media { order: -1; height: 9rem; }
+}
